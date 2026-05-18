@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+  </head>
+  <body class="text-[#444]">
+    <main class="w-full h-screen flex flex-row [Inter] justify-around gap-5">
+
+      <section class="hidden md:flex justify-start items-center">
+        <img src="Assets/cookie.jpg" alt="loginphoto" class="h-screen  ">
+      </section>
+
+      <section class="">
+        <div class="flex justify-center items-center h-full">        
+          <form id="form" class="flex flex-col h-90 w-90 flex justify-center items-center rounded-lg my-mx-50 gap-5">
+            <h1 class="font-extrabold">Welcome back to Sweet Crumbs 🍪 </h1>
+            <span class="opacity-50 flex text-center italic">Craving something tasty? <br> Login to see delicious meals</span>
+            <p id="error-message" class="hidden"></p>
+            <div class="relative w-full">
+                <input type="text" id="username" class="border-1 border-gray-300   px-2 py-1 rounded-lg flex flex-col w-full hover:border-pink-400 block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
+                <label for="username" class="text-gray-500 absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Username</label>
+            </div>
+            <div class="relative w-full">
+                <input type="password" id="password" class="border-1 border-gray-300   px-2 py-1 rounded-lg flex flex-col w-full hover:border-pink-400 block rounded-t-base px-2.5 pb-2.5 pt-5 w-full text-sm text-heading border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
+                <label for="password" class="text-gray-500 absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+            </div>
+
+            <button type="submit" id="loginbtn" class="py-2 bg-pink-400 px-9 rounded-full text-white hover:bg-pink-300">Log in</button>
+          </form>
+        </div>
+
+      </section>
+
+    </main>
+    <div id="app">
+      
+    </div>
+    
+    <script type="module" src="/src/login.js"></script>
+    <script type="module" src="/src/categories.js"></script>
+  </body>
+</html>

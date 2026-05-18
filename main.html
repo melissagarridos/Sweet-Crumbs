@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="Assets/cookie-solid-full.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+    <title>Sweet Crumbs</title>
+</head>
+
+<body class="pb-24 scrollbar-none" style="--font-sans: var(--font-inter, sans-serif);">
+    <!-- APP CONTAINER -->
+    <main class="max-w-md
+    md:max-w-4xl
+    lg:max-w-6xl
+    mx-auto
+    min-h-screen
+    md:px-8
+    ">
+
+        <!-- CITY -->
+        <div class="py-2 px-4">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="text-sm">Barranquilla</span>
+        </div>
+        <!-- WELCOME -->
+        <section class="flex justify-between items-center px-4">
+            <div class="font-bold">
+                <span>Welcome Back!</span>
+            </div>
+        
+            <div id="cart" class="text-2xl text-pink-400  hover:bg-pink-400 hover:text-white duration-300 ease-in rounded-full p-5 w-14 h-14 flex items-center justify-center">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+        </section>
+        
+        <!-- SEARCH BAR -->
+         <div class="px-2">
+             <section class="border
+                 border-gray-300
+                 rounded-full
+                 py-3
+                 px-2
+                 w-full">
+                 <i class="fa-solid fa-magnifying-glass" style="padding: 10px; color: rgb(230, 149, 191);"></i>
+                 <input type="text" class="outline-none" placeholder="Search food...">
+             </section>
+         </div>
+        <!-- CATEGORIES -->
+        <section
+            id="categories"
+            class="flex
+            md:grid
+            md:grid-cols-2
+            lg:grid-cols-3
+            gap-5
+            overflow-x-auto
+            md:overflow-visible
+            scroll-smooth
+            snap-x
+            snap-mandatory
+            p-4
+            scrollbar-none"
+        >
+
+            <!-- Cupcakes -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="cupcakes"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🧁</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Cupcakes
+                </span>
+            </button>
+
+            <!-- Cakes -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="cakes"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🎂</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Cakes
+                </span>
+            </button>
+
+            <!-- Donuts -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="donuts"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🍩</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Donuts
+                </span>
+            </button>
+
+            <!-- Cookies -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="cookies"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🍪</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Cookies
+                </span>
+            </button>
+
+            <!-- Pancakes -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="pancakes"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🥞</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Pancakes
+                </span>
+            </button>
+
+            <!-- Ice Cream -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="icecream"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🍦</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Ice Cream
+                </span>
+            </button>
+
+            <!-- Drinks -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="drinks"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">☕️</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Drinks
+                </span>
+            </button>
+
+            <!-- Chocolate -->
+            <button
+                class="category flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0"
+                id="chocolate"
+            >
+                <div class="category-box
+                    w-[72px]
+                    h-[72px]
+                    bg-pink-50
+                    rounded-[18px]
+                    flex
+                    items-center
+                    justify-center
+                    hover:bg-pink-200
+                    transition-all
+                    duration-300
+                    ease-in-out
+                    shadow-sm"
+                >
+                    <span class="text-[32px] leading-none">🍫</span>
+                </div>
+
+                <span class="font-semibold text-xs">
+                    Chocolate
+                </span>
+            </button>
+
+        </section>
+        <!-- RECOMMENDED -->
+        <section id="featured" class="mt-5 pl-2">
+
+            <div id="menu" class="flex items-center justify-between mb-5">
+                <h2 class="font-bold text-xl text-[#222] px-2">
+                    Recommended for you
+                </h2>
+
+            </div>
+
+            <div id="cardcontainer">
+
+               <section class="flex
+                md:grid
+                md:grid-cols-2
+                lg:grid-cols-3
+                gap-5
+                overflow-x-auto
+                md:overflow-visible
+                scroll-smooth
+                snap-x
+                snap-mandatory
+                pb-4
+                scrollbar-none">
+                   <!-- Card 1 -->
+                   <div class="card pancakes
+                        min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/pancake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Sweet Pancakes
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Fresh pancakes with strawberries, honey and cream.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+                    <!-- Card 2 -->
+                   <div class=" card cakes min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/cake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Strawberries Cake
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Soft vanilla cake layered with fresh strawberries and whipped cream.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.8</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 19.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+                    <!-- Card 3 -->
+                   <div class="card icecream min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/icecream.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Ice Cream
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Creamy ice cream topped with caramel drizzle.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.5</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 8.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+                    <!-- Card 4 -->
+                   <div class="card cookies min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/cookies.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Chocolate Cookie
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Warm baked cookies filled with melted dark chocolate chunks.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 8.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+                   <!-- Card 5 -->
+                   <div class="card cookies min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/redcookie.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Raspberries Cookie
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Buttery cookie with raspberry filling and a touch of powdered sugar.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 9.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+                   <!-- Card 6 -->
+                   <div class="card donuts min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/donut.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Donut
+                               </h3>
+
+                               <span class="bg-pink-200 text-pink-400 text-xs font-bold px-3 py-1 rounded-full">
+                                   Popular
+                               </span>
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Buttery donut with chocolate filling and a touch of powdered sugar.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 7 -->
+                   <div class="card chocolate min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/chocolate.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Chocolate Box
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Soft chocolates topped with creamy chocolate frosting.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 39.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 8 -->
+                   <div class="card pancakes min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/bananapancake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Banana Pancakes
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Fluffy pancakes topped with fresh banana slices, maple syrup and cream.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 9 -->
+                   <div class="card pancakes min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/stwpancake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Strawberry Pancakes
+
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Soft pancakes served with strawberries, sweet syrup and whipped cream.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 10 -->
+                   <div class="card cookies min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/opencookie.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Cream Cookie
+
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Warm baked cookie with a creamy chocolate filling inside.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 11 -->
+                   <div class="card cupcakes min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/chcupcake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Chocolate Cupcake
+
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Soft chocolate cupcake topped with creamy chocolate frosting.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 12 -->
+                   <div class="card cupcakes min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/vncupcake.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Vanilla Cupcake
+
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Light vanilla cupcake finished with sweet buttercream frosting.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 13 -->
+                   <div class="card drinks min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/water.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Water
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Fresh chilled mineral water perfect to refresh your day.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 2.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+                   <!-- Card 14 -->
+                   <div class="card drinks min-w-[280px]
+                        max-w-[280px]
+                        bg-white
+                        rounded-3xl
+                        shadow-md
+                        overflow-hidden
+                        hover:scale-[1.02]
+                        duration-300
+                        cursor-pointer
+                        snap-start
+                        flex-shrink-0">
+                       <!-- Imagen -->
+                       <img 
+                           src="Assets/coffee.jpg" 
+                           alt="Featured food"d
+                           class="w-full
+                            h-44
+                            md:h-56
+                            lg:h-64
+                            object-cover"
+                       >
+
+                       <!-- Contenido -->
+                       <div class="bg-white rounded-t-[35px] -mt-8 relative z-10 p-5 flex flex-col gap-2">
+
+                           <div class="flex items-center justify-between">
+                               <h3 class="font-bold text-lg">
+                                   Coffee
+
+                               </h3>
+
+                               
+                           </div>
+
+                           <p class="text-sm text-gray-500">
+                               Hot brewed coffee with a rich aroma and smooth roasted flavor.
+                           </p>
+
+                           <div class="flex items-center justify-between mt-2">
+
+                               <div class="flex items-center gap-3 text-sm  text-gray-600">
+                                   <span class="">⭐ 4.9</span>
+                                   <span class="font-bold">·</span>
+                                   <span class="">$ 10.99</span>
+                               </div>
+
+                               <div class="text-2xl bg-pink-400 hover:bg-pink-400 duration-300 ease-in rounded-full p-5 w-5 h-5 flex items-center justify-center  text-white">
+                                   <button>
+                                       +
+                                   </button>
+                               </div>
+                               
+
+                           </div>
+
+                       </div>
+
+                   </div>
+
+               </section>
+
+            </div>
+
+        </section>
+        <!-- BOTTOM NAVIGATION -->
+        <nav 
+        class="
+            fixed
+            bottom-0
+            left-0
+            w-full
+            bg-white/90
+            backdrop-blur-xl
+            border-t
+            border-gray-200
+            px-4
+            py-4
+            z-50
+        ">
+            <div class="
+            max-w-md
+            mx-auto
+            flex
+            items-center
+            justify-around
+            ">
+
+            <!-- HOME -->
+            <button class="
+                flex
+                flex-col
+                items-center
+                gap-1
+                text-pink-400
+            ">
+                <i class="fa-solid fa-house text-xl"></i>
+                <span class="text-xs font-medium">
+                Home
+                </span>
+            </button>
+
+            <!-- ORDERS -->
+            <button class="
+                flex
+                flex-col
+                items-center
+                gap-1
+                text-gray-400
+                hover:text-pink-400
+                duration-300
+            ">
+                <i class="fa-solid fa-receipt text-xl"></i>
+                <span class="text-xs font-medium">
+                Orders
+                </span>
+            </button>
+
+            <!-- USER -->
+            <button class="
+                flex
+                flex-col
+                items-center
+                gap-1
+                text-gray-400
+                hover:text-pink-400
+                duration-300
+            ">
+                <i class="fa-solid fa-user text-xl"></i>
+                <span class="text-xs font-medium">
+                User
+                </span>
+            </button>
+
+            </div>
+
+        </nav>
+    </main>
+    <script type="module" src="/src/menu.js"></script>
+    <script type="module" src="/src/categories.js"></script>
+</body>
+</html>
