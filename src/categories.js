@@ -36,7 +36,14 @@ categories.forEach((category) => {
         // FILTER CARDS
         cards.forEach((card) => {
 
-            if(card.classList.contains(selectedCategory)) {
+            if( selectedCategory === "everything"){
+
+                card.classList.remove("hidden")
+            
+            }
+
+            else if(card.classList.contains(selectedCategory)) {
+
 
                 card.classList.remove("hidden")
 
