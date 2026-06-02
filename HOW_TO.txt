@@ -1,0 +1,746 @@
+═══════════════════════════════════════════════════════════════════════════════
+                         SWEET CRUMBS - HOW TO GUIDE
+                            Complete Explanation
+═══════════════════════════════════════════════════════════════════════════════
+
+TABLE OF CONTENTS
+─────────────────
+1. PROJECT ARCHITECTURE
+2. AUTHENTICATION SYSTEM
+3. DATA FLOW & API
+4. USER WORKFLOWS
+5. ADMIN WORKFLOWS
+6. DATABASE STRUCTURE
+7. STYLING & RESPONSIVE DESIGN
+8. TROUBLESHOOTING
+9. FILE EXPLANATIONS
+10. KEY CONCEPTS
+
+
+═══════════════════════════════════════════════════════════════════════════════
+1. PROJECT ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+This is a Single Page Application (SPA) built with vanilla JavaScript.
+
+FRONTEND ARCHITECTURE:
+├── index.html          → Main HTML file with containers for dynamic content
+├── router.js           → Client-side router (handles navigation without page reload)
+├── src/
+│   ├── api.js         → All API calls to json-server
+│   └── auth.js        → Session management and authentication logic
+├── views/             → Individual page components
+│   ├── login.js       → Login form and authentication
+│   ├── register.js    → New user registration
+│   ├── home.js        → Main dashboard with menu
+│   ├── menu.js        → Product list rendering
+│   ├── cart.js        → Shopping cart logic and checkout
+│   ├── orders.js      → Order history display
+│   ├── user.js        → User profile page
+│   ├── admin.js       → Admin panel (create/edit/delete products)
+│   ├── create.js      → Event creation form
+│   ├── edit.js        → Event editing form
+│   └── not-found.js   → 404 error page
+└── style.css          → Tailwind CSS imports
+
+BACKEND:
+├── db.json            → JSON database (stores users, products, orders)
+└── json-server        → REST API server (runs on port 3000)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+2. AUTHENTICATION SYSTEM
+═══════════════════════════════════════════════════════════════════════════════
+
+HOW LOGIN WORKS:
+────────────────
+1. User enters username (automatically converted to lowercase) and password
+2. Username is validated against the database
+3. Password is matched with the stored password
+4. If valid, a session object is created and stored in localStorage:
+   {
+     id: "user123",
+     username: "admin",
+     role: "admin",
+     email: "admin@sweetcrumbs.com"
+   }
+
+5. User is redirected to /dashboard
+6. All authenticated pages check if localStorage has a valid session
+7. If session expires or is deleted, user is redirected to /login
+
+SESSION STORAGE LOCATION:
+localStorage key: "sweetcrumbs_session"
+
+LOGOUT:
+When user clicks logout:
+1. Session is removed from localStorage
+2. User is redirected to /login page
+3. All protected routes become inaccessible
+
+DEMO CREDENTIALS:
+Admin:
+  Username: admin
+  Password: 1234
+
+Visitor:
+  Username: mary
+  Password: 1234
+
+
+═══════════════════════════════════════════════════════════════════════════════
+3. DATA FLOW & API
+═══════════════════════════════════════════════════════════════════════════════
+
+API SERVICE (src/api.js):
+─────────────────────────
+All communication with json-server goes through this centralized service.
+
+BASE_URL: http://localhost:3000
+
+USER ENDPOINTS:
+- getUsers()                              → GET /users
+- getUserByUsername(username)             → GET /users?username={username}
+- createUser(data)                        → POST /users
+
+PRODUCT ENDPOINTS:
+- getProducts()                           → GET /products
+- getProduct(id)                          → GET /products/{id}
+- createProduct(data)                     → POST /products
+- updateProduct(id, data)                 → PATCH /products/{id}
+- deleteProduct(id)                       → DELETE /products/{id}
+
+ORDER ENDPOINTS:
+- getOrders()                             → GET /orders
+- getOrdersByUser(userId)                 → GET /orders?userId={userId}
+- createOrder(data)                       → POST /orders
+
+REGISTRATION ENDPOINTS:
+- getRegistrations()                      → GET /registrations
+- getRegistrationsByUser(userId)          → GET /registrations?userId={userId}
+- createRegistration(data)                → POST /registrations
+
+DATA FLOW EXAMPLE - PLACING AN ORDER:
+────────────────────────────────────
+
+1. User clicks "+" button on a product
+   → cart.js "add-to-cart" listener fires
+   → Product data is extracted from button data-* attributes
+   → Item is added to cart array in memory
+
+2. User adds more items and clicks "Checkout"
+   → cart.js prepares order object:
+   {
+     userId: "jYq3k1EXqW4",
+     username: "mary",
+     items: [
+       { id: 1, name: "Pancakes", price: 10.99, quantity: 2, image: "Assets/pancake.jpg" },
+       { id: 2, name: "Cake", price: 19.99, quantity: 1, image: "Assets/cake.jpg" }
+     ],
+     total: 41.97,
+     date: "2026-06-02T13:36:32.059Z",
+     status: "completed"
+   }
+
+3. Order is sent to API via createOrder(order)
+   → POST request to http://localhost:3000/orders
+
+4. json-server receives and stores the order in db.json
+   → Order is assigned a unique ID
+
+5. Cart is cleared in memory
+   → Toast notification shows "Order placed successfully!"
+   → Cart sidebar closes after 1.5 seconds
+
+6. Order appears in Orders page:
+   → orders.js fetches all orders via getOrders()
+   → Filters orders where userId matches current user
+   → Displays order details with items and total
+
+
+═══════════════════════════════════════════════════════════════════════════════
+4. USER WORKFLOWS
+═══════════════════════════════════════════════════════════════════════════════
+
+WORKFLOW 1: CREATING A NEW ACCOUNT
+──────────────────────────────────
+1. User clicks "Register" from login page
+2. Navigates to /register (register.js)
+3. Enters username, email, password, and confirms password
+4. Form validates:
+   - Passwords must match
+   - Username must be unique (checked against database)
+   - Email format is validated
+5. If valid, new user is created via createUser(userData)
+   → POST /users with user data
+6. Success message appears
+7. User is redirected to login page
+8. New account is stored in db.json users array
+
+WORKFLOW 2: BROWSING PRODUCTS
+────────────────────────────
+1. User logs in and lands on /dashboard (home.js)
+2. Home page loads with:
+   - Welcome message with username
+   - Search bar
+   - Category buttons (cupcakes, cakes, cookies, etc.)
+   - Product grid (rendered by menu.js)
+
+3. Products are fetched from API via getProducts()
+   → menu.js calls this on load
+   → Products are displayed in a responsive grid
+
+4. User can:
+   - Search by product name or category (live filtering)
+   - Click category buttons to filter products
+   - View product details: name, rating, price, description
+
+WORKFLOW 3: ADDING TO CART & CHECKOUT
+────────────────────────────────────
+1. User clicks "+" button on a product card
+2. Item is added to cart array (in memory)
+3. Cart count badge updates (shows total quantity)
+4. Toast notification appears: "Added to cart 🛍️"
+
+5. User clicks cart icon in top right
+6. Cart sidebar slides in from the right
+7. Cart shows:
+   - List of items with images
+   - Quantity controls (+/- buttons)
+   - Item prices
+   - Order total
+
+8. User can:
+   - Adjust quantities with +/- buttons
+   - Item is removed if quantity becomes 0
+   - Total updates automatically
+
+9. User clicks "Checkout" button
+10. Order is created and sent to database (see data flow above)
+11. Cart is cleared
+12. Toast shows success message
+13. Cart sidebar closes
+
+WORKFLOW 4: VIEWING ORDER HISTORY
+────────────────────────────────
+1. User navigates to Orders page via bottom menu
+2. Page loads at /dashboard/orders (orders.js)
+3. Current user's ID is retrieved from localStorage session
+4. All orders are fetched via getOrders()
+5. Orders are filtered client-side by userId
+6. Each order displays:
+   - Order ID and date/time
+   - Order status (completed/pending)
+   - List of items purchased
+   - Item images and quantities
+   - Order total
+   - Calculated subtotals per item
+
+7. User can click "Back to Home" to return to dashboard
+
+WORKFLOW 5: USER PROFILE
+───────────────────────
+1. User clicks User icon in bottom menu
+2. Navigates to /dashboard/user (user.js)
+3. Profile page shows:
+   - User welcome message
+   - User email
+   - User role (admin/visitor)
+   - Quick order summary
+   - Logout button
+
+4. Clicking logout removes session and redirects to login
+
+
+═══════════════════════════════════════════════════════════════════════════════
+5. ADMIN WORKFLOWS
+═══════════════════════════════════════════════════════════════════════════════
+
+ADMIN ACCESS:
+────────────
+Only users with role: "admin" can access the admin panel.
+
+DEMO ADMIN:
+Username: admin
+Password: 1234
+
+WORKFLOW 1: ACCESSING ADMIN PANEL
+────────────────────────────────
+1. Admin logs in with admin credentials
+2. On home page, there's a special admin button (visible only to admin users)
+3. Click "Admin" or navigate to /dashboard/admin
+4. Admin panel loads (admin.js)
+5. Shows list of all products with:
+   - Product image
+   - Name and description
+   - Price and category
+   - Edit and Delete buttons for each product
+
+WORKFLOW 2: CREATING A PRODUCT
+──────────────────────────────
+1. In admin panel, click "Add New Product" button
+2. Modal form opens with fields:
+   - Product Name
+   - Category (dropdown: cupcakes, cakes, cookies, etc.)
+   - Price
+   - Description
+   - Image URL (path to image file)
+   - Rating (0-5)
+   - Popular (checkbox toggle)
+   - Capacity (stock quantity)
+
+3. Fill in all fields
+4. Click "Create Product"
+5. Data is sent via createProduct(formData)
+   → POST /products
+6. New product appears in the list
+7. Modal closes
+
+WORKFLOW 3: EDITING A PRODUCT
+─────────────────────────────
+1. In admin panel, find a product and click Edit (pencil icon)
+2. Modal opens with current product data pre-filled
+3. Modify any fields:
+   - Name, category, price, description
+   - Image, rating, popular flag, capacity
+4. Click "Save Changes"
+5. Data is sent via updateProduct(id, updatedData)
+   → PATCH /products/{id}
+6. Product is updated in database
+7. List refreshes with new values
+8. Modal closes
+
+WORKFLOW 4: DELETING A PRODUCT
+──────────────────────────────
+1. In admin panel, find a product and click Delete (trash icon)
+2. Confirmation modal appears:
+   "Are you sure you want to delete this product?"
+3. Click "Delete" to confirm or "Cancel" to abort
+4. If confirmed, deleteProduct(id) is called
+   → DELETE /products/{id}
+5. Product is removed from database
+6. List refreshes (product disappears)
+7. Modal closes
+
+WORKFLOW 5: VIEWING ALL ORDERS
+──────────────────────────────
+1. Admin navigates to Orders page (/dashboard/orders)
+2. By default shows ONLY admin's own orders
+3. But there's an "All Orders" button (visible only for admin)
+4. Click "All Orders"
+5. Page switches to display ALL orders from ALL users:
+   - Shows username for each order
+   - Date and status
+   - Items in each order
+   - Total amount
+6. Admin can view complete order history
+
+
+═══════════════════════════════════════════════════════════════════════════════
+6. DATABASE STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+DATABASE LOCATION: db.json
+
+The database is stored as a JSON file and served by json-server.
+
+USERS TABLE:
+────────────
+[
+  {
+    "id": "1",
+    "username": "admin",           ← Stored in lowercase for consistency
+    "password": "1234",            ← Plain text (not hashed for demo)
+    "role": "admin",               ← admin or visitor
+    "email": "admin@sweetcrumbs.com"
+  },
+  {
+    "username": "mary",
+    "password": "1234",
+    "email": "mary@gmail.com",
+    "role": "visitor",
+    "id": "jYq3k1EXqW4"             ← Auto-generated ID by json-server
+  }
+]
+
+PRODUCTS TABLE:
+───────────────
+Each product contains:
+{
+  "id": "1",
+  "name": "Sweet Pancakes",
+  "category": "pancakes",            ← Used for filtering
+  "image": "Assets/pancake.jpg",
+  "description": "Fresh pancakes with strawberries, honey and cream.",
+  "rating": 4.9,                     ← 0-5 scale
+  "price": 10.99,
+  "popular": true,                   ← Highlighted as popular
+  "capacity": 20,                    ← Max available
+  "available": 20                    ← Current availability
+}
+
+ORDERS TABLE:
+─────────────
+When a user makes a purchase:
+{
+  "userId": "jYq3k1EXqW4",          ← Links to user
+  "username": "mary",
+  "items": [
+    {
+      "id": 1,
+      "name": "Sweet Pancakes",
+      "price": 10.99,
+      "quantity": 2,
+      "image": "Assets/pancake.jpg"
+    }
+  ],
+  "total": 41.97,
+  "date": "2026-06-02T13:36:32.059Z", ← ISO timestamp
+  "status": "completed",             ← Can be "completed" or "pending"
+  "id": "9WasFInfcUE"                ← Auto-generated by json-server
+}
+
+REGISTRATIONS TABLE:
+────────────────────
+[
+  {
+    "userId": "jYq3k1EXqW4",
+    "productId": "1",
+    "status": "pending",
+    "note": "Waiting for confirmation",
+    "id": "unique_id_1"
+  }
+]
+
+
+═══════════════════════════════════════════════════════════════════════════════
+7. STYLING & RESPONSIVE DESIGN
+═══════════════════════════════════════════════════════════════════════════════
+
+TAILWIND CSS INTEGRATION:
+────────────────────────
+style.css only contains: @import "tailwindcss";
+All styling is done with Tailwind utility classes in HTML.
+
+BREAKPOINTS:
+────────────
+Mobile (default):  < 768px   (flex-col, stacked layout)
+Tablet:            768px     (md: prefix for 768px+)
+Desktop:           1024px    (lg: prefix for 1024px+)
+
+RESPONSIVE EXAMPLES IN CODE:
+
+Login page:
+- Mobile: Image hidden, form centered at top
+- Desktop: Image on left (w-96 h-96), form on right
+
+Home page:
+- Mobile: 1 product column
+- Tablet: 2 product columns (md:grid-cols-2)
+- Desktop: 3 product columns (lg:grid-cols-3)
+
+Navigation:
+- Fixed top menu: fixed top-0 left-0 right-0 z-50
+- Fixed bottom menu: fixed bottom-0 left-0 right-0 z-50
+- Main content: pt-24 pb-24 (padding for fixed bars)
+
+KEY TAILWIND UTILITIES USED:
+───────────────────────────
+- flex / grid - Layout
+- gap-X - Spacing between items
+- px-X py-X - Padding
+- rounded-X rounded-full - Border radius
+- bg-X text-X - Colors
+- hover: - Hover states
+- transition duration-X - Animations
+- shadow-X - Drop shadows
+- border border-X - Borders
+- opacity-X - Transparency
+- translate-X-full / translate-y-4 - Transforms (for animations)
+- z-X - Stacking order
+
+
+═══════════════════════════════════════════════════════════════════════════════
+8. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+ISSUE: "Cannot connect to server"
+─────────────────────────────────
+Solution: Make sure json-server is running
+Run: npm run json-server
+Then try again in the app
+
+ISSUE: Login fails / "Invalid username or password"
+──────────────────────────────────────────────────
+Solution: Check db.json for correct credentials
+- Username must be exact (case-insensitive)
+- Demo credentials: admin/1234 or mary/1234
+- Usernames are automatically converted to lowercase
+
+ISSUE: Products not showing
+───────────────────────────
+Solution: 
+1. Check if json-server is running
+2. Verify db.json has products array
+3. Check browser console (F12) for API errors
+4. Make sure getProducts() call is successful
+
+ISSUE: Cart not persisting
+──────────────────────────
+Solution: This is by design - cart is stored in memory only
+When page reloads, cart is cleared (this is standard e-commerce behavior)
+
+ISSUE: Orders not appearing
+────────────────────────────
+Solution:
+1. Open browser console (F12)
+2. Check logs: "Session ID:", "All orders from server:"
+3. Verify you're logged in (check localStorage)
+4. Make sure you placed an order (checkout completed)
+5. Check db.json orders table
+
+ISSUE: Admin panel not accessible
+──────────────────────────────────
+Solution:
+1. Must be logged in as admin user (role: "admin")
+2. Try with demo admin account: admin/1234
+3. Check if user role in db.json is set to "admin"
+
+ISSUE: Images not loading
+──────────────────────────
+Solution:
+1. Verify image paths are correct in db.json
+2. Images should be in Assets/ folder
+3. Check file extensions (.jpg, .png, etc.)
+4. Try refreshing the page
+
+
+═══════════════════════════════════════════════════════════════════════════════
+9. FILE EXPLANATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+router.js
+─────────
+- Handles all page navigation without page reloads (SPA)
+- shouldShowShell(path) - Determines if top/bottom menus should show
+- renderShell(path) - Creates and injects navigation menus
+- renderPage(path) - Main entry point for rendering pages
+- Checks authentication and redirects accordingly
+- Prevents admin pages from showing in menu for non-admins
+
+src/auth.js
+───────────
+- getSession() - Retrieves session from localStorage
+- saveSession(data) - Stores session in localStorage
+- isAuthenticated() - Checks if user has valid session
+- clearSession() - Removes session (logout)
+- All stored under key: "sweetcrumbs_session"
+
+src/api.js
+──────────
+- Centralized service for all API calls
+- BASE_URL = "http://localhost:3000"
+- request() helper - Generic fetch wrapper
+- All endpoints organized by resource (users, products, orders, etc.)
+- Error handling on failed requests
+- Returns JSON responses
+
+views/login.js
+──────────────
+- Form with username and password inputs
+- Username automatically converted to lowercase
+- Gets user by username, validates password
+- Creates session on successful login
+- Shows errors inline
+- Link to register page for new users
+
+views/register.js
+─────────────────
+- Form for new user registration
+- Validates username uniqueness
+- Password confirmation matching
+- Email validation
+- Creates new user via API
+- Redirects to login on success
+
+views/home.js
+─────────────
+- Main dashboard after login
+- Displays welcome message
+- Shows categories
+- Renders product menu (via menu.js)
+- Includes cart icon and cart sidebar
+- Initializes cart and search functionality
+
+views/menu.js
+─────────────
+- Renders product grid
+- Fetches products from API
+- Displays in responsive columns
+- Includes search functionality
+- Add to cart buttons with data attributes
+- Category filtering
+
+views/cart.js
+─────────────
+- Shopping cart logic
+- cart array - Stored in memory (not persisted)
+- Listeners for add-to-cart buttons
+- Quantity increase/decrease logic
+- Cart sidebar with item list
+- Checkout button that creates order
+- Toast notifications for user feedback
+
+views/orders.js
+───────────────
+- Displays user's order history
+- Fetches all orders from API
+- Filters by current user's ID (client-side)
+- Shows order details with items
+- Admin can view all orders
+- Displays images, quantities, totals
+
+views/admin.js
+──────────────
+- Admin product management interface
+- Lists all products
+- Modals for create/edit/delete operations
+- Form validation
+- API calls for CRUD operations
+- Only accessible to admin role users
+
+views/user.js
+─────────────
+- User profile page
+- Shows user info from session
+- Displays role and email
+- Logout button
+
+views/create.js & views/edit.js
+────────────────────────────────
+- Event/product creation and editing forms
+- Form validation
+- Image upload handling
+- Dynamic field management
+
+style.css
+─────────
+- Only imports Tailwind CSS
+- No custom CSS (all styling via Tailwind utilities)
+- Tailwind configuration handled by vite plugin
+
+index.html
+──────────
+- Single HTML file for the entire app
+- Contains:
+  - #topbar - Navigation top (initially hidden)
+  - #app - Main content area (where pages render)
+  - #bottommenu - Navigation bottom (initially hidden)
+- All styling via CDN (Font Awesome, Google Fonts)
+- Loads router.js as ES module
+
+
+═══════════════════════════════════════════════════════════════════════════════
+10. KEY CONCEPTS EXPLAINED
+═══════════════════════════════════════════════════════════════════════════════
+
+SINGLE PAGE APPLICATION (SPA):
+──────────────────────────────
+Instead of server rendering different HTML pages, the frontend handles all
+routing. When user navigates:
+1. URL changes (window.history.pushState)
+2. No actual page reload happens
+3. JavaScript renders new content into #app container
+4. Very fast navigation experience
+
+ADVANTAGES:
+- Instant page transitions
+- Can work offline (with service workers)
+- Better user experience
+- Less server load
+
+EVENT DELEGATION:
+─────────────────
+Adding listeners to parent elements instead of individual elements.
+Example in cart.js:
+- Instead of adding listener to each "+"/"-" button
+- We add ONE listener to #cart-items container
+- Check event.target.classList for button type
+- More efficient, handles dynamic elements
+
+localStorage:
+──────────────
+Browser API for persisting data across sessions.
+Used for storing user session:
+localStorage.setItem("sweetcrumbs_session", JSON.stringify(session))
+localStorage.getItem("sweetcrumbs_session")
+Survives page reloads and browser restart
+
+RESPONSIVE DESIGN MOBILE-FIRST:
+────────────────────────────────
+Start with mobile styles (default)
+Add tablet/desktop styles with prefixes:
+- md: for tablet (768px+)
+- lg: for desktop (1024px+)
+
+Example:
+hidden md:flex
+  → Hidden on mobile, visible on tablet/desktop
+md:grid-cols-2 lg:grid-cols-3
+  → 1 column mobile, 2 tablet, 3 desktop
+
+FETCH API:
+──────────
+Modern way to make HTTP requests:
+fetch(URL, options)
+  .then(response => response.json())
+  .then(data => { /* use data */ })
+  .catch(error => { /* handle error */ })
+
+In this project, wrapped in request() helper in api.js
+
+TEMPLATE LITERALS:
+──────────────────
+JavaScript strings with embedded expressions using backticks:
+`Product: ${product.name} - $${product.price}`
+  → "Product: Pancakes - $10.99"
+
+Used extensively for dynamic HTML generation
+
+ASYNC/AWAIT:
+────────────
+Modern way to handle asynchronous operations (API calls):
+async function doSomething() {
+  const data = await fetchData()
+  console.log(data)
+}
+
+Used in login.js, cart.js, orders.js for API calls
+
+ARRAY METHODS:
+──────────────
+.map()      - Transform each item
+.filter()   - Keep items matching condition
+.find()     - Find first matching item
+.reduce()   - Combine items into single value
+.forEach()  - Loop through items
+
+Examples from code:
+- products.map(p => `<card>${p.name}</card>`)
+- orders.filter(o => o.userId === userId)
+- cart.find(i => i.id === productId)
+- cart.reduce((sum, item) => sum + item.quantity, 0) - Total qty
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+END OF HOW-TO GUIDE
+
+For more help, check:
+- README.md for quick start
+- Browser console (F12) for errors
+- Network tab (F12) to see API calls
+- Application tab (F12) to see localStorage
+
+Happy coding! 🍪
+═══════════════════════════════════════════════════════════════════════════════

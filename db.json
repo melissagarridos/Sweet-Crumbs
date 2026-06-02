@@ -13,6 +13,13 @@
       "email": "mary@gmail.com",
       "role": "visitor",
       "id": "jYq3k1EXqW4"
+    },
+    {
+      "username": "gustavo",
+      "password": "1234",
+      "email": "gustavo@email.com",
+      "role": "visitor",
+      "id": "FodFNuKiS5E"
     }
   ],
   "products": [
@@ -244,6 +251,23 @@
       "date": "2026-06-02T13:39:51.122Z",
       "status": "completed",
       "id": "7_1Rm71HH10"
+    },
+    {
+      "userId": "FodFNuKiS5E",
+      "username": "gustavo",
+      "items": [
+        {
+          "id": 2,
+          "name": "Strawberries Cake",
+          "price": 19.99,
+          "quantity": 1,
+          "image": "/Assets/cake.jpg"
+        }
+      ],
+      "total": 19.99,
+      "date": "2026-06-02T13:47:58.169Z",
+      "status": "completed",
+      "id": "oXXJ86fVMKE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
