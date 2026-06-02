@@ -1,9 +1,14 @@
-import { products } from '../products.js'
 
-export function initMenu() {
+import { getProducts } from "../src/api.js"
+
+export async function initMenu() {
     const cardContainer = document.getElementById("cardcontainer")
 
     function renderProducts(items) {
+        if (!items.length) {
+            cardContainer.innerHTML = `<p class="text-center text-gray-500 py-8">No products available.</p>`
+            return
+        }
         cardContainer.innerHTML = `
             <section class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 overflow-x-auto md:overflow-visible scroll-smooth snap-x snap-mandatory pb-4 scrollbar-none">
                 ${items.map(product => `
@@ -21,13 +26,24 @@ export function initMenu() {
                                     <span class="font-bold">·</span>
                                     <span>$ ${product.price}</span>
                                 </div>
-                                <button class="add-to-cart text-2xl bg-pink-400 hover:bg-pink-500 duration-300 ease-in rounded-full w-10 h-10 flex items-center justify-center text-white" data-id="${product.id}">+</button>
+                                <button class="add-to-cart text-2xl bg-pink-400 hover:bg-pink-500 duration-300 ease-in rounded-full w-10 h-10 flex items-center justify-center text-white"
+                                    data-id="${product.id}"
+                                    data-name="${product.name}"
+                                    data-price="${product.price}"
+                                    data-image="${product.image}">+</button>
                             </div>
                         </div>
                     </div>
                 `).join("")}
             </section>
         `
+    }
+
+    let products = []
+    try {
+        products = await getProducts()
+    } catch (err) {
+        console.error('Error loading products from json-server', err)
     }
 
     renderProducts(products)

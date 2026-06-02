@@ -1,22 +1,25 @@
 import { initMenu } from './menu.js'
 import { initCart } from './cart.js'
 import { initCategories } from './categories.js'
+import { navigate } from '../router.js'
+import { getSession } from '../src/auth.js'
 
 export function renderHome() {
+    const session = getSession()
+    if (!session || !session.username) {
+        navigate("/login")
+        return
+    }
+
     const app = document.getElementById("app")
     app.innerHTML = `
         <main class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto min-h-screen md:px-8">
 
-            <!-- CITY -->
-            <div class="py-2 px-4">
-                <i class="fa-solid fa-location-dot"></i>
-                <span class="text-sm">Barranquilla</span>
-            </div>
-
             <!-- WELCOME -->
             <section class="flex justify-between items-center px-4">
                 <div class="font-bold">
-                    <span>Welcome Back!</span>
+                    <span class="text-gray-500 text-sm font-normal">Hello,</span>
+                    <p class="text-lg capitalize">${session.username} 👋</p>
                 </div>
                 <div id="cart" class="relative text-2xl text-pink-400 hover:bg-pink-400 hover:text-white duration-300 ease-in rounded-full p-5 w-14 h-14 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-bag-shopping"></i>
@@ -67,29 +70,11 @@ export function renderHome() {
                 Added to cart 🛍️
             </div>
 
-            <!-- BOTTOM NAVIGATION -->
-            <nav id="bottommenu" class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-gray-200 px-4 py-4 z-50">
-                <div class="max-w-md mx-auto flex items-center justify-around">
-                    <button class="flex flex-col items-center gap-1 text-pink-400">
-                        <i class="fa-solid fa-house text-xl"></i>
-                        <span class="text-xs font-medium">Home</span>
-                    </button>
-                    <button class="flex flex-col items-center gap-1 text-gray-400 hover:text-pink-400 duration-300">
-                        <i class="fa-solid fa-receipt text-xl"></i>
-                        <span class="text-xs font-medium">Orders</span>
-                    </button>
-                    <button class="flex flex-col items-center gap-1 text-gray-400 hover:text-pink-400 duration-300">
-                        <i class="fa-solid fa-user text-xl"></i>
-                        <span class="text-xs font-medium">User</span>
-                    </button>
-                </div>
-            </nav>
-
             <!-- CART OVERLAY -->
             <div id="cart-overlay" class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-all duration-300 z-40"></div>
 
             <!-- CART SIDEBAR -->
-            <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[420px] bg-white translate-x-full transition-all duration-300 z-50 flex flex-col">
+            <div id="cart-sidebar" class="z-999 fixed top-0 right-0 h-full w-full md:w-[420px] bg-white translate-x-full transition-all duration-300 z-50 flex flex-col">
                 <div class="flex items-center justify-between p-6 border-b">
                     <h2 class="text-2xl font-bold">Your Cart 🛍️</h2>
                     <button id="close-cart" class="text-2xl hover:text-pink-400 duration-300">✕</button>

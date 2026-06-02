@@ -1,0 +1,250 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "1234",
+      "role": "admin",
+      "email": "admin@sweetcrumbs.com"
+    },
+    {
+      "username": "mary",
+      "password": "1234",
+      "email": "mary@gmail.com",
+      "role": "visitor",
+      "id": "jYq3k1EXqW4"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Sweet Pancakes",
+      "category": "pancakes",
+      "image": "Assets/pancake.jpg",
+      "description": "Fresh pancakes with strawberries, honey and cream.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": true,
+      "capacity": 20,
+      "available": 20
+    },
+    {
+      "id": "2",
+      "name": "Strawberries Cake",
+      "category": "cakes",
+      "image": "Assets/cake.jpg",
+      "description": "Soft vanilla cake layered with fresh strawberries and whipped cream.",
+      "rating": 4.8,
+      "price": 19.99,
+      "popular": true,
+      "capacity": 15,
+      "available": 15
+    },
+    {
+      "id": "3",
+      "name": "Ice Cream",
+      "category": "icecream",
+      "image": "Assets/icecream.jpg",
+      "description": "Creamy ice cream topped with caramel drizzle.",
+      "rating": 4.5,
+      "price": 8.99,
+      "popular": true,
+      "capacity": 30,
+      "available": 30
+    },
+    {
+      "id": "4",
+      "name": "Chocolate Cookie",
+      "category": "cookies",
+      "image": "Assets/cookies.jpg",
+      "description": "Warm baked cookies filled with melted dark chocolate chunks.",
+      "rating": 4.9,
+      "price": 8.99,
+      "popular": true,
+      "capacity": 25,
+      "available": 25
+    },
+    {
+      "id": "5",
+      "name": "Raspberries Cookie",
+      "category": "cookies",
+      "image": "Assets/redcookie.jpg",
+      "description": "Buttery cookie with raspberry filling and a touch of powdered sugar.",
+      "rating": 4.9,
+      "price": 9.99,
+      "popular": true,
+      "capacity": 25,
+      "available": 25
+    },
+    {
+      "id": "6",
+      "name": "Donut",
+      "category": "donuts",
+      "image": "Assets/donut.jpg",
+      "description": "Buttery donut with chocolate filling and a touch of powdered sugar.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": true,
+      "capacity": 40,
+      "available": 40
+    },
+    {
+      "id": "7",
+      "name": "Chocolate Box",
+      "category": "chocolate",
+      "image": "Assets/chocolate.jpg",
+      "description": "Soft chocolates topped with creamy chocolate frosting.",
+      "rating": 4.9,
+      "price": 39.99,
+      "popular": false,
+      "capacity": 10,
+      "available": 10
+    },
+    {
+      "id": "8",
+      "name": "Banana Pancakes",
+      "category": "pancakes",
+      "image": "Assets/bananapancake.jpg",
+      "description": "Fluffy pancakes topped with fresh banana slices, maple syrup and cream.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 20,
+      "available": 20
+    },
+    {
+      "id": "9",
+      "name": "Strawberry Pancakes",
+      "category": "pancakes",
+      "image": "Assets/stwpancake.jpg",
+      "description": "Soft pancakes served with strawberries, sweet syrup and whipped cream.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 20,
+      "available": 20
+    },
+    {
+      "id": "10",
+      "name": "Cream Cookie",
+      "category": "cookies",
+      "image": "Assets/opencookie.jpg",
+      "description": "Warm baked cookie with a creamy chocolate filling inside.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 25,
+      "available": 25
+    },
+    {
+      "id": "11",
+      "name": "Chocolate Cupcake",
+      "category": "cupcakes",
+      "image": "Assets/chcupcake.jpg",
+      "description": "Soft chocolate cupcake topped with creamy chocolate frosting.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 20,
+      "available": 20
+    },
+    {
+      "id": "12",
+      "name": "Vanilla Cupcake",
+      "category": "cupcakes",
+      "image": "Assets/vncupcake.jpg",
+      "description": "Light vanilla cupcake finished with sweet buttercream frosting.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 20,
+      "available": 20
+    },
+    {
+      "id": "13",
+      "name": "Water",
+      "category": "drinks",
+      "image": "Assets/water.jpg",
+      "description": "Fresh chilled mineral water perfect to refresh your day.",
+      "rating": 2.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 50,
+      "available": 50
+    },
+    {
+      "id": "14",
+      "name": "Coffee",
+      "category": "drinks",
+      "image": "Assets/coffee.jpg",
+      "description": "Hot brewed coffee with a rich aroma and smooth roasted flavor.",
+      "rating": 4.9,
+      "price": 10.99,
+      "popular": false,
+      "capacity": 50,
+      "available": 50
+    }
+  ],
+  "registrations": [],
+  "orders": [
+    {
+      "userId": "1",
+      "username": "admin",
+      "items": [
+        {
+          "id": 2,
+          "name": "Strawberries Cake",
+          "price": 19.99,
+          "quantity": 4,
+          "image": "Assets/cake.jpg"
+        }
+      ],
+      "total": 79.96,
+      "date": "2026-06-02T13:36:32.059Z",
+      "status": "completed",
+      "id": "9WasFInfcUE"
+    },
+    {
+      "userId": "1",
+      "username": "admin",
+      "items": [
+        {
+          "id": 1,
+          "name": "Sweet Pancakes",
+          "price": 10.99,
+          "quantity": 1,
+          "image": "Assets/pancake.jpg"
+        },
+        {
+          "id": 2,
+          "name": "Strawberries Cake",
+          "price": 19.99,
+          "quantity": 1,
+          "image": "Assets/cake.jpg"
+        }
+      ],
+      "total": 30.98,
+      "date": "2026-06-02T13:36:42.858Z",
+      "status": "completed",
+      "id": "X2ANke0AUM8"
+    },
+    {
+      "userId": "jYq3k1EXqW4",
+      "username": "mary",
+      "items": [
+        {
+          "id": 3,
+          "name": "Ice Cream",
+          "price": 8.99,
+          "quantity": 1,
+          "image": "Assets/icecream.jpg"
+        }
+      ],
+      "total": 8.99,
+      "date": "2026-06-02T13:39:51.122Z",
+      "status": "completed",
+      "id": "7_1Rm71HH10"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
